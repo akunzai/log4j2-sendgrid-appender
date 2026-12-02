@@ -1,5 +1,5 @@
 [versions]
-spotbugs = "6.5.13"
+spotbugs = "6.5.15"
 sendgrid = "4.10.3"
 jakartaMail = "2.1.5"
 log4j = "2.26.1"
