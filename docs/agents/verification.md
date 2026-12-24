@@ -35,6 +35,10 @@ List tasks with `./gradlew tasks`.
 | Single test method | `./gradlew test --tests "com.github.akunzai.log4j.SendGridAppenderTest.testDelivery"` |
 | Async manual test runner | `./gradlew runTestRunner` |
 
+**A flaky test gets its cause fixed.** A sleep, a retry until green, or a
+skip only hides it. Where the cause cannot be found, delete the test and say
+why in the request, so the gap is on the record rather than in the suite.
+
 ## Human prerequisites
 
 None. mise provisions JDK 25 automatically from `mise.toml`, or the Gradle
