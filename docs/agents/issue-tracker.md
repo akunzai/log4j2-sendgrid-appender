@@ -12,7 +12,7 @@ Write issue titles and descriptions in **English**.
 
 ## Conventions
 
-- **Create**: `gh issue create --title "..." --body "..."`. Use a heredoc for multi-line bodies.
+- **Create**: `gh issue create --title "..." --body-file <file>`. For a multi-line body, pass `-` and feed a quoted heredoc on standard input; never nest the heredoc in `$(...)`, which bash 3.2 breaks on an apostrophe.
 - **Read**: `gh issue view <number> --comments`
 - **List**: `gh issue list --state open --json number,title,labels`
 - **Comment**: `gh issue comment <number> --body "..."`
@@ -36,16 +36,23 @@ current-state part of a feature request ("there is no X today").
   yourself. A claim from another agent, a subagent, a review or a scanner
   is a lead until you have done one of these; it overstates or misreads
   often enough that filing it unchecked costs the reader more than it saves.
+- A reproduction counts only if it fails where the ticket says it does:
+  the same line in the stack trace, or the same step, beside a control
+  case that succeeds. One that fails earlier reproduces something else.
 - A test confirms it only if you ran it, or it is committed and passed in
   CI. Another agent's throwaway test is still a lead: ask for it as a patch
   and rerun it.
 - Reading the code is not enough on its own: also check that a user can
   reach it (a menu entry, route, permission or configuration that leads
-  there). Unreachable code is a cleanup note, not a defect.
+  there). Unreachable code is a cleanup note, not a defect. Reachability
+  covers the data too: when nothing in the product creates the records the
+  path needs, ask whether they exist in production before asking how the
+  path should behave.
 - Say which one you did: reproduced (with the steps), confirmed by a test,
   or read in the code only. A finding read in the code only says it was not
   reproduced and goes to triage (`docs/agents/triage-labels.md` when the
-  repo has one).
+  repo has one), unless the owner has already stated the expected
+  behaviour and the fix starts with a failing test.
 - Cannot check it at all, for example a filer without the code or a test
   environment: say "not verified" plainly in the ticket, record where the
   claim came from, and send it to triage rather than guessing.
@@ -56,6 +63,7 @@ current-state part of a feature request ("there is no X today").
   only what was checked.
 - A security finding is filed confidential, describes the class of problem
   rather than a working payload, and waits for the developer's go-ahead.
+  A public ticket found on the way does not hint at it.
 
 ## Description shape
 
@@ -63,7 +71,9 @@ current-state part of a feature request ("there is no X today").
    symptom or the request, in plain language. Skip file paths and
    function names unless the reader cannot otherwise locate the issue.
 2. Add a visual the forge renders inline — a screenshot or recording for
-   a UI bug, a Mermaid diagram for a flow or state problem. Skip formats
+   a UI bug, a Mermaid diagram for a flow or state problem. In a Mermaid
+   label, write a path parameter as `:id`, not `{id}`, and break lines
+   with `<br/>`, not `\n`. Skip formats
    the description editor cannot render, such as a link to an external
    artifact or a raw HTML or SVG file. Upload it with the repeatable `--attach` flag
    (`gh issue create --attach './bug.png#The error state'`);
